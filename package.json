@@ -1,0 +1,13 @@
+{
+  "name": "asu-tp-agents",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable ASU TP estimation workflow and reference case",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:artifact": "node tools/artifact_runtime.mjs --probe"
+  }
+}

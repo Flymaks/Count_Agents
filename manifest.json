@@ -1,0 +1,128 @@
+{
+  "format": 1,
+  "package_version": "1.0.0",
+  "created_moscow_date": "2026-12-07",
+  "assets": [
+    {
+      "path": "results/asu-tp-department/source/НЭГ-01_159-ОТР.ТТ.АСУ.pdf",
+      "kind": "training-reference",
+      "size": 878570,
+      "sha256": "9da9bcaa4c326a0d0b5c61b36e56aa1d11b9d5f9fbd64e713d6d947c0c82773b"
+    },
+    {
+      "path": "results/asu-tp-department/source/НЭГ-07_174-74134-ОТР.АТХ.pdf",
+      "kind": "training-reference",
+      "size": 1797317,
+      "sha256": "4a5dae200006895f073615dcfa671750641043a77ceadc4692d48a0799e9c426"
+    },
+    {
+      "path": "results/asu-tp-department/source/ОТР.ССПИ. Однолинейная схема ПС Полипласт.pdf",
+      "kind": "training-reference",
+      "size": 255630,
+      "sha256": "d62e1042ce2f5fbe01e9f33e3f14cebd23bac87f0da21e01070d78bc50c040b7"
+    },
+    {
+      "path": "results/asu-tp-department/source/Расчёт затрат ПС Круглая.xlsx",
+      "kind": "training-reference",
+      "size": 21516,
+      "sha256": "10f8a1c218be420b2b28b0d6a4fe5eb7e619090c59dadc29bafa2e6b13ea3a5d"
+    },
+    {
+      "path": "results/asu-tp-department/source/Расчёт затрат ПС Облако 16.11.26.xlsx",
+      "kind": "training-reference",
+      "size": 21134,
+      "sha256": "7b147ef0d4a03a87ba0a4a4664102607d470659acd340b97b2efaad02d17dfe4"
+    },
+    {
+      "path": "results/asu-tp-department/source/Расчет ПС Полипласт 27.04.26.xlsx",
+      "kind": "training-reference",
+      "size": 23612,
+      "sha256": "8f9c30021ffdcf4f33d0bdcf38d65c7bb4f9758cc10282eccd9e0d5fd23829e3"
+    },
+    {
+      "path": "results/asu-tp-department/source/Страницы из 2129-ОТР.ССПИ.pdf",
+      "kind": "training-reference",
+      "size": 147275,
+      "sha256": "3012112c033444ee525b0f6071fbd4f5567e00c1fabb07aee2832d8b5b86dd59"
+    },
+    {
+      "path": "results/asu-tp-department/source/Структурная ССПИ Полипласт (07.09.2026).pdf",
+      "kind": "training-reference",
+      "size": 306810,
+      "sha256": "566a57eeff9587f56a6c67f5d749ae050e180d5cb52edd2b8088e0099cfd79d5"
+    },
+    {
+      "path": "results/asu-tp-department/source/ШГП (ШЭРП-ГП) 03.09.2026.pdf",
+      "kind": "training-reference",
+      "size": 1792539,
+      "sha256": "a618b6b9d575da843e5b698cf22c163a1755c7d0b062e5c2a03492d57e6d8576"
+    },
+    {
+      "path": "results/asu-tp-department/source/Шкаф связи (ШЭРП-С) 31.08.2026.pdf",
+      "kind": "training-reference",
+      "size": 1281781,
+      "sha256": "df1e28783f64972557b233bab8bb68d3e1a4bfcec7ffbf16fb9816f84b31b17d"
+    },
+    {
+      "path": "results/asu-tp-department/source/Шкаф ШЭРП-УСПД (ИСУЭ) 27.07.26.pdf",
+      "kind": "training-reference",
+      "size": 807453,
+      "sha256": "a68fe55774a4243a54d23369522d91fefbd7ffa3e3d738be200a556ccaaf2c01"
+    },
+    {
+      "path": "results/asu-tp-department/source/Шкаф ШЭРП-УСПД (ИСУЭ).pdf",
+      "kind": "training-reference",
+      "size": 2169685,
+      "sha256": "22c2a38a9bd662e5f4e69491711cee67ad24d03c203cb71b4d8dbf7b1ee00fe7"
+    },
+    {
+      "path": "results/asu-tp-department/source/ШСД1 (ШЭРП-ТМ1) 27.07.2026.pdf",
+      "kind": "training-reference",
+      "size": 2119010,
+      "sha256": "bd220ffb0efc84d4cafecfe96cf56a9c9321cae3161c39a0456846f1a8679fb2"
+    },
+    {
+      "path": "results/asu-tp-department/source/ШСД2 (ШЭРП-ТМ2) 27.07.2026.pdf",
+      "kind": "training-reference",
+      "size": 579773,
+      "sha256": "26bfa40872a4ca5b9966d7004231f6b776179c6cf91d7db5a6e567de9660a1ce"
+    },
+    {
+      "path": "results/asu-tp-department/source/ШСО №1 (ШЭРП-АСУ1) 02.09.2026.pdf",
+      "kind": "training-reference",
+      "size": 3199746,
+      "sha256": "74116d8ffc155eb78b42021db57cc9043519764d4ce724274e9b4e1b49c21e14"
+    },
+    {
+      "path": "results/asu-tp-department/source/ШСО №2 (ШЭРП-АСУ2) 02.09.2026.pdf",
+      "kind": "training-reference",
+      "size": 3266957,
+      "sha256": "9387423edf8dc639e476136eeffcd7362983a63478e41970734224069e263432"
+    },
+    {
+      "path": "cases/snezhnaya/source/П220-03-01.26-П-ИОС1.5.pdf",
+      "kind": "case-source",
+      "size": 12154959,
+      "sha256": "daf551e8fc745b70aafcd2ecc232adecf86cea88de9fab56034f64aa7b6e4f16"
+    },
+    {
+      "path": "cases/snezhnaya/source/Расчёт затрат Снежная - эталон сотрудника.xlsx",
+      "kind": "case-source",
+      "size": 21881,
+      "sha256": "65a9491dad4791547199c3f52e9150a3021e341561dfa23ab9c425f3a37f74c9"
+    },
+    {
+      "path": "cases/snezhnaya/reference/Расчёт затрат Снежная — без ШПДС.xlsx",
+      "kind": "accepted-workbook",
+      "size": 17128,
+      "sha256": "240b264b06ab3fe1e59f7dd542b9f3b5a3f8117df329e64a94d60982ca0de021"
+    },
+    {
+      "path": "cases/snezhnaya/input.json",
+      "kind": "reproduction-input",
+      "size": 26115,
+      "sha256": "e7f4c3563ba120b9624d4a8bcc1cd480abd386f02760f5febbf0f6aeb840cfd7"
+    }
+  ],
+  "notes": "Хеши исходных учебных файлов, проекта и согласованного примера. Новые задачи и личные настройки сюда не входят."
+}
