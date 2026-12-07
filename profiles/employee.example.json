@@ -1,0 +1,11 @@
+{
+  "id": "employee-example",
+  "display_name": "Имя сотрудника",
+  "workflow": "agents/workflow.md",
+  "junior": "agents/junior.md",
+  "senior": "agents/senior.md",
+  "work_root": "work/employee-example",
+  "output_root": "outputs/employee-example",
+  "corporate_policy": "results/asu-tp-department/engineering_policy.json",
+  "note": "Скопируйте файл под именем сотрудника; профиль путей/ролей не является разграничением доступа."
+}

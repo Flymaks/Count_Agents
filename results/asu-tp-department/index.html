@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Схема отдела агентов для расчёта затрат АСУ ТП: младший инженер, старший инженер и человек.">
+<title>Инженерный отдел · Расчёт АСУ ТП</title>
+<style>
+:root{--paper:#f5f5ef;--white:#fff;--ink:#1c302e;--muted:#62716b;--line:#dce2d9;--green:#257855;--green-bg:#e9f2e9;--orange:#b4522c;--orange-bg:#fff0e6;--red:#b13e3c;--red-bg:#fbeceb;--dark:#19342e;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'Segoe UI',Arial,sans-serif}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:var(--green);text-underline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d99455;outline-offset:4px}[hidden]{display:none!important}.app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--dark);color:#f3f5ea;padding:30px 22px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:.03em}.brand-mark{border:1px solid #75998a;width:35px;height:35px;display:grid;place-items:center;font:19px var(--mono)}.side-label{font:11px var(--mono);letter-spacing:.12em;color:#a8c2b3;margin:42px 0 12px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:#bcd1c6;text-align:left;padding:13px 10px;border-radius:5px;display:flex;gap:13px;align-items:center}.nav button.active{background:#325044;color:#fff}.nav button:hover{background:#29473d}.nav .num{font:12px var(--mono);opacity:.65}.side-bottom{margin-top:auto;padding-top:35px;color:#adc4b7;font-size:12px}.side-bottom strong{display:block;color:#e7eee4;font-size:13px;margin:7px 0}.tiny-dot{width:7px;height:7px;display:inline-block;background:#a8d7a8;border-radius:50%;margin-right:7px}.main{min-width:0;padding:0 44px 44px}.topbar{height:75px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;gap:20px}.topbar b{font-weight:500;color:var(--ink)}.version{font-family:var(--mono);font-size:11px;white-space:nowrap}.intro{padding:36px 0 28px;display:flex;align-items:end;justify-content:space-between;gap:24px}.eyebrow{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:0 0 12px}h1{font-size:clamp(29px,3.2vw,43px);font-weight:550;letter-spacing:-.045em;line-height:1.12;margin:0 0 16px}h2{font-size:23px;letter-spacing:-.025em;font-weight:600;margin:0 0 9px}h3{font-size:17px;font-weight:600;margin:0 0 8px}p{margin:0 0 12px}.sub{max-width:690px;color:var(--muted);font-size:15px}.stamp{white-space:nowrap;align-self:start;padding-top:4px;font:11px var(--mono);color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-bottom:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}.metric{display:flex;gap:14px;align-items:center}.metric strong{font:29px var(--mono);font-weight:400}.metric span{color:var(--muted);font-size:12px;line-height:1.4}.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:28px 0 18px}.section-head h2{margin:0}.caption{font:11px var(--mono);color:var(--muted)}.diagram{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:26px 26px 20px}.input-row{display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:25px}.file-mark{font:11px var(--mono);background:var(--paper);padding:10px 8px;border:1px solid var(--line);border-radius:4px}.input-row strong{font-size:14px}.input-row p{font-size:12px;color:var(--muted);margin:3px 0 0}.input-tag{margin-left:auto;font:11px var(--mono);color:var(--green);white-space:nowrap}.actors{display:grid;grid-template-columns:1fr 38px 1fr 38px .85fr;align-items:stretch}.actor{background:#f9faf6;border:1px solid var(--line);border-radius:8px;padding:20px 18px;text-align:left;color:inherit;transition:border-color .15s,background .15s;position:relative}.actor:hover{border-color:#7f9d87}.actor.selected{border-color:var(--green);box-shadow:inset 0 3px 0 var(--green);background:#f3f8ee}.actor small{font:10px var(--mono);letter-spacing:.1em;color:var(--muted)}.actor h3{font-size:18px;margin:12px 0 9px}.actor p{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:18px}.role-symbol{width:30px;height:30px;border:1px solid #b9cabb;background:#e8efe3;border-radius:50%;display:grid;place-items:center;font:13px var(--mono);margin-bottom:15px}.actor-footer{font:11px var(--mono);color:var(--green);border-top:1px solid var(--line);padding-top:12px}.arrow{display:grid;place-items:center;font:25px var(--mono);color:#86a08d}.return-loop{display:flex;align-items:center;margin:16px 0 0;width:69%;gap:10px;color:var(--orange);font:11px var(--mono)}.return-loop:before{content:'↑';height:18px;width:20px;border-bottom:1px dashed var(--orange);border-left:1px dashed var(--orange);border-radius:0 0 0 6px;padding-left:1px}.return-loop:after{content:'';flex:1;border-bottom:1px dashed var(--orange)}.library-line{margin-top:23px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;font-size:12px;color:var(--muted)}.library-line b{font-weight:600;color:var(--ink)}.role-details{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:21px 0 8px}.role-details h3{font-size:16px}.role-details ul,.plain-list{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px}.role-details li,.plain-list li{margin:7px 0}.rule-note{font-size:13px;background:#ebeee4;border-left:3px solid #7c9676;padding:13px 16px;margin-top:18px;color:#4e6054}.demo{display:grid;grid-template-columns:280px 1fr;gap:24px;background:#e9eee4;border-radius:10px;padding:25px;margin-top:22px}.demo h3{font-size:18px}.demo p{font-size:13px;color:var(--muted)}label{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px}select{font:13px 'Segoe UI',Arial,sans-serif;padding:9px 10px;width:100%;border:1px solid #bdcbb7;border-radius:4px;background:#fff;color:var(--ink)}.buttons{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.btn{font-size:12px;border:1px solid #bfccba;background:transparent;border-radius:4px;padding:9px 12px;color:var(--ink)}.btn.primary{background:var(--dark);border-color:var(--dark);color:#fff}.btn:disabled{opacity:.45;cursor:default}.demo-stage{background:#fff;border:1px solid #d6e0ce;border-radius:6px;padding:20px;min-height:245px}.step-count{font:11px var(--mono);color:var(--muted)}.demo-stage h3{font-size:21px;margin:14px 0 8px}.demo-stage p{max-width:650px;font-size:14px}.steps{display:flex;gap:6px;margin-top:22px}.step{height:4px;flex:1;background:#e0e7dc;border-radius:2px}.step.done{background:var(--green)}.demo-meta{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.badge{display:inline-block;font:11px var(--mono);padding:4px 8px;border-radius:4px;vertical-align:middle}.ok{background:var(--green-bg);color:var(--green)}.question{background:var(--orange-bg);color:var(--orange)}.error{background:var(--red-bg);color:var(--red)}.neutral{background:#edf0e9;color:#576b5c}.panel-intro{max-width:800px;color:var(--muted);font-size:14px;margin-bottom:24px}.flow-list{counter-reset:item;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 35px;margin:25px 0}.flow-item{border-top:1px solid var(--line);padding-top:16px}.flow-item h3:before{counter-increment:item;content:counter(item,decimal-leading-zero);font:12px var(--mono);color:var(--green);margin-right:12px}.flow-item p{font-size:13px;color:var(--muted)}.scroll-table{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:7px;margin:18px 0 12px}table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}th{font-size:11px;font-weight:600;background:#ebefe6;color:#53634f}th,td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}.wide-table{min-width:1060px}.wide-table td:nth-child(2){min-width:200px}.wide-table td:nth-child(3){min-width:230px}.wide-table td:nth-child(4){min-width:235px}.mono{font-family:var(--mono);font-size:11px}.small{font-size:12px;color:var(--muted)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.chip{border:1px solid #cdd9c4;border-radius:4px;padding:6px 9px;color:#4b6249;font:11px var(--mono)}.split{display:grid;grid-template-columns:1fr 1fr;gap:32px}.check-group{border-top:1px solid var(--line);padding:17px 0}.check-group p{color:var(--muted);font-size:13px}.check-group h3{font-size:15px}.check-group .check-no{font:11px var(--mono);color:var(--green);margin-right:10px}.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:22px 0}.status-item{padding-top:16px;border-top:2px solid #9eb99a}.status-item:nth-child(2){border-color:#d5a06f}.status-item:nth-child(3){border-color:#c87876}.status-item h3{margin:10px 0;font-size:16px}.status-item p{font-size:13px;color:var(--muted)}.source-list{display:grid;gap:0}.source-item{display:grid;grid-template-columns:40px 1fr auto;gap:15px;border-bottom:1px solid var(--line);padding:20px 0;align-items:start}.source-item strong{font-size:14px;font-weight:600}.source-item p{font-size:12px;color:var(--muted);margin:6px 0 0}.source-type{font:10px var(--mono);padding-top:3px;color:var(--muted)}details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:14px}details p{margin-top:12px;color:var(--muted);font-size:13px}.source-links{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:9px}.source-links a{font-size:12px}.footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;display:flex;justify-content:space-between;gap:15px;font-size:11px;color:var(--muted)}.print-btn{background:transparent;border:0;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px}.data-label{display:inline-block;font:10px var(--mono);color:var(--muted);margin-bottom:9px}.callout{background:var(--orange-bg);border-left:3px solid #cf946b;padding:15px 18px;font-size:13px;color:#76452d;margin:22px 0}.accept{background:var(--dark);color:#eef4e9;padding:25px;border-radius:8px;margin-top:24px}.accept p{color:#c3d6c5;font-size:13px;margin:8px 0 0}.accept h3{font-size:18px}.contract{min-width:720px}.contract td:first-child{font-family:var(--mono);color:var(--green)}
+@media(min-width:1550px){.main{padding-left:65px;padding-right:65px}.diagram{padding:30px}.actor{padding:25px}.actor p{font-size:13px}}
+@media(max-width:1100px){.app{grid-template-columns:180px minmax(0,1fr)}.sidebar{padding:25px 14px}.main{padding:0 26px 30px}.actors{grid-template-columns:1fr 25px 1fr 25px .85fr}.actor{padding:15px 12px}.actor h3{font-size:16px}.demo{grid-template-columns:230px 1fr;gap:18px;padding:20px}.stamp{display:none}.input-tag{display:none}}
+@media(max-width:820px){.app{display:block}.sidebar{height:auto;position:static;padding:15px 20px}.brand{font-size:14px}.side-label,.side-bottom{display:none}.nav{display:flex;gap:5px;overflow:auto;margin-top:15px}.nav button{white-space:nowrap;padding:9px 12px;font-size:12px}.nav .num{display:none}.main{padding:0 20px 26px}.topbar{height:55px}.intro{padding:27px 0 20px}.metrics{gap:10px;padding:16px 0}.metric{display:block}.metric strong{font-size:25px;display:block;margin-bottom:5px}.metric span{font-size:11px}.diagram{padding:18px}.actors{grid-template-columns:1fr}.arrow{height:35px;transform:rotate(90deg)}.actor{padding:18px}.actor p{margin-bottom:12px}.role-symbol{float:right}.return-loop{width:100%;font-size:10px}.library-line{align-items:start;gap:10px;flex-direction:column}.role-details,.split,.demo,.flow-list{grid-template-columns:1fr}.demo{gap:20px}.demo-stage{min-height:230px}.status-grid{grid-template-columns:1fr;gap:10px}.source-item{grid-template-columns:32px 1fr}.source-type{display:none}.footer{flex-wrap:wrap}.section-head{align-items:start}.section-head .caption{display:none}}
+@media print{body{font-size:11px;background:#fff}.app{display:block}.sidebar,.topbar,.intro .stamp,.demo,.print-btn,.buttons{display:none!important}.main{padding:0}.panel[hidden]{display:block!important}.panel{break-before:page}.panel:first-of-type{break-before:auto}.intro{padding:10px 0}.metrics{padding:10px 0}.diagram{break-inside:avoid}.scroll-table{overflow:visible}table,.wide-table,.contract{min-width:0;font-size:8px}th,td{padding:6px}.wide-table td:nth-child(n){min-width:0}.actor p{font-size:10px}.source-item{padding:10px 0}.footer{margin-top:15px}a{color:inherit}}
+</style>
+</head>
+<body>
+<div style="padding:16px;background:#fff4cd;color:#3d3100;font:16px system-ui">Архивная схема отдела от 26.11.2026. Текущие правила и формат расчёта — в AGENTS.md, agents/workflow.md и engineering_policy.json. Примеры на этой странице не являются утверждёнными артикулами или актуальной ценой.</div>
+<div class="app">
+<aside class="sidebar" aria-label="Навигация по схеме отдела">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">ИО</span><span>ИНЖЕНЕРНЫЙ<br>ОТДЕЛ</span></div>
+  <p class="side-label">РАСЧЁТ ЗАТРАТ / АСУ ТП</p>
+  <nav class="nav" aria-label="Разделы">
+    <button class="active" data-panel="scheme" aria-controls="scheme" aria-pressed="true"><span class="num">01</span>Схема отдела</button>
+    <button data-panel="estimate" aria-controls="estimate" aria-pressed="false"><span class="num">02</span>Структура Excel</button>
+    <button data-panel="quality" aria-controls="quality" aria-pressed="false"><span class="num">03</span>Контроль качества</button>
+    <button data-panel="sources" aria-controls="sources" aria-pressed="false"><span class="num">04</span>База знаний</button>
+  </nav>
+  <div class="side-bottom"><span class="tiny-dot"></span>Проект системы<strong>Два агента. Один заказчик.</strong>Младший составляет и исправляет.<br>Старший проверяет.<br>Человек принимает результат.</div>
+</aside>
+<main class="main">
+  <header class="topbar"><span>Проектирование системы <b>/ Отдел АСУ ТП</b></span><span class="version">КОНЦЕПЦИЯ 01 · 26.11.2026</span></header>
+  <div class="intro"><div><p class="eyebrow">От документации до проверенного расчёта</p><h1>Инженерный отдел агентов</h1><p class="sub">Младший инженер собирает расчёт по проекту. Старший проверяет каждую позицию и возвращает замечания. Вы получаете результат после проверки.</p></div><span class="stamp">АСУ ТП / ССПИ / СМЕЖНЫЕ СИСТЕМЫ</span></div>
+
+  <section class="panel" id="scheme" aria-label="Схема отдела">
+    <div class="metrics"><div class="metric"><strong>02</strong><span>инженерные роли<br>с разными правами</span></div><div class="metric"><strong>01</strong><span>цикл проверки<br>и исправлений</span></div><div class="metric"><strong>100%</strong><span>позиций должны пройти<br>проверку перед выпуском</span></div></div>
+    <div class="section-head"><h2>Как проходит работа</h2><span class="caption">Нажмите на роль, чтобы увидеть её задачи</span></div>
+    <div class="diagram" aria-label="Документы поступают младшему. Младший передаёт Excel старшему. Старший возвращает ошибки младшему или передаёт согласованный результат человеку.">
+      <div class="input-row"><span class="file-mark">PDF<br>XLSX</span><div><strong>Том проекта + пояснительная записка + структурная схема</strong><p>Спецификации, смежные разделы по необходимости, границы поставки и требования к расчёту.</p></div><span class="input-tag">↓ ВХОД МЛАДШЕМУ</span></div>
+      <div class="actors">
+        <button class="actor selected" data-role="junior" aria-pressed="true"><span class="role-symbol" aria-hidden="true">01</span><small>ИСПОЛНИТЕЛЬ</small><h3>Младший инженер</h3><p>Читает проект, разбирает схему, подбирает модели и ПО. Считает затраты и проверяет себя.</p><div class="actor-footer">Выход → расчёт_vN.xlsx</div></button>
+        <div class="arrow" aria-hidden="true">→</div>
+        <button class="actor" data-role="senior" aria-pressed="false"><span class="role-symbol" aria-hidden="true">02</span><small>НЕЗАВИСИМЫЙ ПРОВЕРЯЮЩИЙ</small><h3>Старший инженер</h3><p>Сверяет каждую строку с исходниками. Проверяет количество, модель, совместимость и стоимость.</p><div class="actor-footer">Выход → статусы + замечания</div></button>
+        <div class="arrow" aria-hidden="true">→</div>
+        <button class="actor" data-role="human" aria-pressed="false"><span class="role-symbol" aria-hidden="true">ВЫ</span><small>ЗАКАЗЧИК</small><h3>Человек</h3><p>Получает согласованный Excel. Отвечает на вопросы, которые нельзя разрешить по документам.</p><div class="actor-footer">Выход → принято / уточнение</div></button>
+      </div>
+      <div class="return-loop"><span>← Ошибка → младшему → исправление → повторная проверка</span></div>
+      <div class="library-line"><b>Общая база знаний</b><span>Исходные документы · типовые модели · примеры расчётов · подтверждения цен</span><span class="caption">ДОСТУП ОБОИМ ИНЖЕНЕРАМ</span></div>
+    </div>
+    <div class="role-details" id="role-details" aria-live="polite"></div>
+    <div class="rule-note"><b>Разделение ответственности:</b> расчёт и исправления выполняет младший. Старший изменяет только поля проверки и замечаний; исходные данные расчёта сам не исправляет.</div>
+
+    <div class="section-head"><h2>Пройдите один цикл</h2><span class="caption">Демонстрация логики · без запуска агентов</span></div>
+    <div class="demo">
+      <div><h3>Три возможных исхода</h3><p>Выберите сценарий и переключайте этапы, чтобы увидеть, кому передаётся работа.</p><label for="scenario">Результат проверки старшего</label><select id="scenario"><option value="error">Ошибка в подборе оборудования</option><option value="question">Недостаточно данных: ?</option><option value="approved">Все позиции подтверждены: ок</option></select><div class="buttons"><button class="btn primary" id="next-step">Следующий этап →</button><button class="btn" id="reset-demo">Сначала</button></div></div>
+      <div class="demo-stage" aria-live="polite"><span class="step-count" id="step-count"></span><h3 id="step-title"></h3><p id="step-text"></p><span class="badge neutral" id="step-status"></span><div class="steps" id="steps" aria-hidden="true"></div><div class="demo-meta" id="step-meta"></div></div>
+    </div>
+    <div class="section-head"><h2>Передача между агентами</h2><span class="caption">Одна версия расчёта на одну проверку</span></div>
+    <div class="scroll-table"><table class="contract"><thead><tr><th>Пакет</th><th>Что содержит</th><th>Кому</th></tr></thead><tbody>
+      <tr><td>Задание</td><td>Идентификатор проекта, редакции документов, границы поставки, дата цен, валюта и основание НДС.</td><td>Младшему</td></tr>
+      <tr><td>На проверку</td><td>Excel vN, карта «схема → строка», ссылки на требования и цены, список допущений, результаты самопроверки.</td><td>Старшему</td></tr>
+      <tr><td>На исправление</td><td>ID строки и замечания, факт ошибки, источник требования, ожидаемое исправление. Статус «Ошибка».</td><td>Младшему</td></tr>
+      <tr><td>Повторно</td><td>Excel vN+1 и ответы по каждому замечанию: что изменено, где подтверждение, какие связанные строки затронуты.</td><td>Старшему</td></tr>
+      <tr><td>Выпуск</td><td>Проверенный Excel, итоги по оборудованию и ПО, реестр источников и закрытых замечаний. Все позиции имеют «ок».</td><td>Человеку</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="panel" id="estimate" hidden aria-label="Структура расчёта в Excel">
+    <div class="section-head"><h2>Что будет в Excel</h2><span class="caption">Контракт результата младшего инженера</span></div>
+    <p class="panel-intro">У каждой позиции сохраняется связь с проектом. Сразу после наименования идут конкретные производитель и модель, затем комментарий с обоснованием выбора. Старший заполняет два последних поля проверки.</p>
+    <div class="chips"><span class="chip">01 · Оборудование</span><span class="chip">02 · ПО</span><span class="chip">03 · Интерфейсы</span><span class="chip">04 · Замечания</span><span class="chip">05 · Итоги и источники</span></div>
+    <div class="flow-list">
+      <div class="flow-item"><h3>Оборудование</h3><p>Шкафы и их состав, серверы, контроллеры, АРМ, сеть, шлюзы, питание, синхронизация времени, диагностика, защита и монтажные элементы в границах поставки.</p></div>
+      <div class="flow-item"><h3>Программное обеспечение</h3><p>ОС, прикладное ПО, драйверы и протоколы, резервирование, архивы, резервное копирование, антивирус, поддержка. Отдельно: редакция, метрика лицензии и срок.</p></div>
+      <div class="flow-item"><h3>Интерфейсы</h3><p>Откуда → куда, обозначения устройств, протокол, физическая среда, скорость, тип портов, оптика и SFP, основной/резервный канал. Проверка ёмкости портов и каналов.</p></div>
+      <div class="flow-item"><h3>Проверка и итоги</h3><p>ID замечаний, исправления и повторная проверка. Итоги без двойного учёта шкафов и комплектующих. Отдельные суммы оборудования и ПО, НДС и общий итог.</p></div>
+    </div>
+    <h3>Обязательные колонки</h3>
+    <div class="scroll-table"><table><thead><tr><th>Группа</th><th>Поля</th></tr></thead><tbody>
+      <tr><td>Идентификация</td><td>ID → шкаф / узел → наименование → <b>производитель и точная модель / артикул</b> → <b>комментарий младшего: почему выбран этот вариант</b>.</td></tr>
+      <tr><td>Требования и количество</td><td>Технические характеристики → единица → количество на комплект → число комплектов → итоговое количество → документ, редакция, лист и позиция.</td></tr>
+      <tr><td>Стоимость</td><td>Цена за единицу → валюта → источник и дата цены → ставка / основание НДС → сумма без НДС → НДС → сумма с НДС. Неизвестная цена остаётся пустой и имеет вопрос.</td></tr>
+      <tr><td>Проверка старшего</td><td><b>Статус: ок / ? / Ошибка</b> → <b>комментарий старшего</b> с причиной, источником, ID замечания и требуемым действием.</td></tr>
+    </tbody></table></div>
+    <div class="section-head"><h2>Как выглядит детализация</h2><span class="caption">Фрагмент базы · не готовый расчёт</span></div>
+    <p class="small">Модели и количества ниже взяты из перечня элементов ШСО1 Полипласт, PDF-страницы 2–3. Цены не запрашивались; соответствие новому проекту ещё не проверялось.</p>
+    <div class="scroll-table"><table class="wide-table"><thead><tr><th>ID</th><th>Наименование</th><th>Производитель, модель / артикул</th><th>Комментарий младшего</th><th>Кол-во</th><th>Цена</th><th>Старший</th><th>Комментарий старшего</th></tr></thead><tbody>
+      <tr><td class="mono">A1</td><td>Сервер ТМ / СКСУ</td><td>Поставщик по спецификации: НПФ «Механотроника РА». Платформа iROBO-1000-20i4FAR, C30059891</td><td>Пример используемой платформы. Конфигурацию, сетевую карту и лицензию ОС проверять отдельно.</td><td>1 шт.</td><td>—</td><td><span class="badge question">?</span></td><td>Для нового проекта нужны требования к ресурсу сервера и действующая цена.</td></tr>
+      <tr><td class="mono">AU1</td><td>Промышленный коммутатор</td><td>ELTEX MES2300DI-28; 2 × PM65-220/12</td><td>В исходном шкафу указан коммутатор с двумя модулями питания. SFP и занятость портов считаются по связям схемы.</td><td>1 к-т</td><td>—</td><td><span class="badge question">?</span></td><td>Сверить требуемые порты, резервирование и комплектацию с новым проектом.</td></tr>
+      <tr><td class="mono">AU3–5</td><td>Сервер последовательных портов</td><td>ООО «Симанитрон», SEDS2-4-D-2TX-4RS-24-24</td><td>В ШСО1 предусмотрены три устройства. Количество для нового объекта определяется по RS-485-сегментам.</td><td>3 шт.</td><td>—</td><td><span class="badge question">?</span></td><td>Проверить число сегментов, протоколы и питание. Нужен источник цены.</td></tr>
+      <tr><td class="mono">A1 / ПО</td><td>Прикладное ПО СКСУ</td><td>НПФ «Механотроника РА», ПК «ЭГИДА», комплект СКСУ</td><td>Опрос и ретрансляция данных; состав компонентов — по спецификации. Уточнить метрику лицензирования и резервирование.</td><td>1 к-т</td><td>—</td><td><span class="badge question">?</span></td><td>Подтвердить лицензию для целевой архитектуры и стоимость комплекта.</td></tr>
+    </tbody></table></div>
+    <div class="callout"><b>Пустая цена не равна нулю.</b> При неизвестной стоимости итог помечается «неполный» и показывает число неоценённых позиций. Цены из старых расчётов имеют статус исторического ориентира.</div>
+    <details><summary>Как избежать двойного учёта</summary><p>У строки фиксируется тип: оплачиваемая позиция, раскрытие состава или промежуточный итог. В общую сумму включаются только оплачиваемые позиции одного уровня. Если шкаф уже оценён целиком, его детализация не прибавляется повторно. Вложенные количества переводятся в итоговые с учётом числа шкафов и комплектов.</p></details>
+    <details><summary>Как учесть работы и смежные системы</summary><p>Наладка, проектирование, монтаж, доставка и запасные части добавляются отдельными разделами, если входят в заданные границы расчёта. Смежные РЗА, РАС, АИИС КУЭ / ИСУЭ, связь, ОПС и питание изучаются в части интерфейсов, сигналов и поставки. Существующее оборудование или чужая поставка отражаются в карте связей с явной пометкой, без автоматического включения в стоимость.</p></details>
+  </section>
+
+  <section class="panel" id="quality" hidden aria-label="Правила контроля качества">
+    <div class="section-head"><h2>Две последовательные проверки</h2><span class="caption">Самопроверка младшего → проверка старшего</span></div>
+    <p class="panel-intro">Старший получает таблицу вместе с доступом к оригиналам, спецификациям и основаниям цен. Он проверяет весь состав самостоятельно, включая отсутствующие в таблице позиции.</p>
+    <div class="split"><div>
+      <div class="check-group"><h3><span class="check-no">01</span>Полнота по схеме</h3><p>Каждый узел и каждая связь схемы отражены в расчёте или имеют обоснование исключения. Проверяются оба резервных канала, удалённые устройства, шкафы, АРМ и вспомогательные элементы.</p></div>
+      <div class="check-group"><h3><span class="check-no">02</span>Соответствие требованиям</h3><p>Точное исполнение, характеристики CPU / RAM / дисков, вводы-выводы, конструктив, климат, питание и требуемые сертификаты. Совпадение семейства моделей не подтверждает нужную комплектацию.</p></div>
+      <div class="check-group"><h3><span class="check-no">03</span>Интерфейсы от конца до конца</h3><p>Протокол и физический порт проверяются отдельно: RS-485 не определяет протокол обмена. Для Ethernet / ВОЛС проверяются скорость, SFP, длина волны, SM / MM, разъёмы и число волокон.</p></div>
+    </div><div>
+      <div class="check-group"><h3><span class="check-no">04</span>Резервирование и питание</h3><p>PRP / HSR / RedBox, VRRP и резервные вводы — только по требованиям конкретного проекта. Проверяются независимость сетей, мощность источников, резерв БП, автономия ИБП и синхронизация времени.</p></div>
+      <div class="check-group"><h3><span class="check-no">05</span>Лицензии и совместимость</h3><p>ОС ↔ аппаратная платформа ↔ прикладное ПО, версии и редакции. Метрика лицензии, число серверов / клиентов / сигналов, резервный узел, драйверы, техподдержка и срок действия.</p></div>
+      <div class="check-group"><h3><span class="check-no">06</span>Количество, цены и формулы</h3><p>Вложенные количества, комплектность, кратность поставки, единицы измерения и отсутствие дублей. Для цены — дата, источник, валюта, состав, доставка и основание НДС по каждой позиции.</p></div>
+    </div></div>
+    <h3>Решение по каждой позиции</h3>
+    <div class="status-grid">
+      <div class="status-item"><span class="badge ok">ок</span><h3>Всё подтверждено</h3><p>Наименование, количество, модель, техническое соответствие и цена имеют проверяемые основания. Обязательные поля заполнены, замечания закрыты.</p></div>
+      <div class="status-item"><span class="badge question">?</span><h3>Есть неопределённость</h3><p>Старший указывает, что именно неизвестно и чем это подтвердить. Младший ищет данные. Если их нет, человеку уходит вопрос; выпуск остаётся на ожидании.</p></div>
+      <div class="status-item"><span class="badge error">Ошибка</span><h3>Несоответствие установлено</h3><p>Старший создаёт замечание и возвращает расчёт младшему. Младший исправляет, проверяет связанные строки и отдаёт новую версию старшему.</p></div>
+    </div>
+    <div class="rule-note"><b>При конфликте источников:</b> схема — основа состава и связей, пояснительная записка — основа функций и требований. Их расхождение фиксируется как «?» с двумя ссылками; выбирать одну версию молча нельзя.</div>
+    <div class="accept"><h3>Условие передачи согласованного результата</h3><p>Все позиции имеют «ок». Нет открытых ошибок и вопросов. Состав схемы покрыт, цены подтверждены, итоги пересчитаны. Если обнаружены «?», человеку передаётся запрос на уточнение со статусом «ожидает решения», а не согласованный расчёт.</p></div>
+    <details style="margin-top:20px"><summary>Что делать, если замечание повторяется</summary><p>Рекомендуемое правило для будущей реализации: после трёх возвратов по одной и той же нерешённой причине остановить автоматический цикл и передать человеку краткий разбор причины с вариантами решения. Порог настраивается; число итераций само по себе не даёт права поставить «ок».</p></details>
+    <details><summary>Что проверять после исправления</summary><p>Старший сверяет ответы по всем ID замечаний и повторно проверяет изменённые и зависимые строки: интерфейсы, питание, лицензии, количество и суммы. После этого выполняет итоговую проверку всего расчёта на полноту. Одобрение относится только к конкретной версии Excel.</p></details>
+  </section>
+
+  <section class="panel" id="sources" hidden aria-label="База знаний из архива">
+    <div class="section-head"><h2>База знаний из вашего архива</h2><span class="caption">26-11-2026_11-44-17.zip · 16 файлов</span></div>
+    <p class="panel-intro">Архив содержит три Excel-примера и 13 PDF. Это исходная база для структуры расчёта и типовых решений. При новом задании модели проходят проверку по требованиям нового проекта.</p>
+    <div class="source-list">
+      <div class="source-item"><span class="file-mark">XLSX</span><div><strong>Три примера расчётов</strong><p>ПС Круглая, ПС Облако от 16.11.2026, ПС Полипласт от 27.04.2026. Иерархия шкафов и составов, отдельная детализация ПО, количество, цена и суммы.</p><div class="source-links"><a href="source/Расчёт затрат ПС Круглая.xlsx">Круглая ↗</a><a href="source/Расчёт затрат ПС Облако 16.11.26.xlsx">Облако ↗</a><a href="source/Расчет ПС Полипласт 27.04.26.xlsx">Полипласт ↗</a></div></div><span class="source-type">ПРИМЕРЫ ФОРМАТА</span></div>
+      <div class="source-item"><span class="file-mark">PDF</span><div><strong>Проектная документация</strong><p>НЭГ-07_174-74134-ОТР.АТХ (73 страницы), НЭГ-01_159-ОТР.ТТ.АСУ (26 страниц), страницы из 2129-ОТР.ССПИ (23 страницы). Функции, состав и требования.</p><div class="source-links"><a href="source/НЭГ-07_174-74134-ОТР.АТХ.pdf" target="_blank" rel="noopener">ОТР.АТХ ↗</a><a href="source/НЭГ-01_159-ОТР.ТТ.АСУ.pdf" target="_blank" rel="noopener">ОТР.ТТ.АСУ ↗</a><a href="source/Страницы из 2129-ОТР.ССПИ.pdf" target="_blank" rel="noopener">ОТР.ССПИ ↗</a></div></div><span class="source-type">ТРЕБОВАНИЯ</span></div>
+      <div class="source-item"><span class="file-mark">PDF</span><div><strong>Схемы Полипласт</strong><p>Структурная ССПИ от 07.09.2026 и однолинейная схема. Структурную схему необходимо просматривать визуально: почти весь её состав не извлекается как текст.</p><div class="source-links"><a href="source/Структурная ССПИ Полипласт (07.09.2026).pdf" target="_blank" rel="noopener">Структурная схема ↗</a><a href="source/ОТР.ССПИ. Однолинейная схема ПС Полипласт.pdf" target="_blank" rel="noopener">Однолинейная схема ↗</a></div></div><span class="source-type">СОСТАВ И СВЯЗИ</span></div>
+      <div class="source-item"><span class="file-mark">PDF</span><div><strong>Восемь спецификаций шкафов</strong><p>ШСО1 / ШСО2, связь, ШСД1 / ШСД2, гарантированное питание и две версии УСПД (ИСУЭ). Точные модели, производители, исполнения, составы и комплектность.</p><div class="source-links"><a href="source/ШСО №1 (ШЭРП-АСУ1) 02.09.2026.pdf" target="_blank" rel="noopener">ШСО1 ↗</a><a href="source/ШСО №2 (ШЭРП-АСУ2) 02.09.2026.pdf" target="_blank" rel="noopener">ШСО2 ↗</a><a href="source/Шкаф связи (ШЭРП-С) 31.08.2026.pdf" target="_blank" rel="noopener">Связь ↗</a><a href="source/ШСД1 (ШЭРП-ТМ1) 27.07.2026.pdf" target="_blank" rel="noopener">ШСД1 ↗</a><a href="source/ШСД2 (ШЭРП-ТМ2) 27.07.2026.pdf" target="_blank" rel="noopener">ШСД2 ↗</a><a href="source/ШГП (ШЭРП-ГП) 03.09.2026.pdf" target="_blank" rel="noopener">ШГП ↗</a><a href="source/Шкаф ШЭРП-УСПД (ИСУЭ) 27.07.26.pdf" target="_blank" rel="noopener">УСПД 27.07 ↗</a><a href="source/Шкаф ШЭРП-УСПД (ИСУЭ).pdf" target="_blank" rel="noopener">УСПД без даты ↗</a></div></div><span class="source-type">ТИПОВЫЕ МОДЕЛИ</span></div>
+    </div>
+    <div class="section-head"><h2>Что найдено в спецификациях</h2><span class="caption">Перечень примеров · не универсальный подбор</span></div>
+    <div class="scroll-table"><table><thead><tr><th>Категория</th><th>Модель / изготовитель по документу</th><th>Где проверять</th></tr></thead><tbody>
+      <tr><td>Коммутация</td><td>ELTEX MES2300DI-28 + 2 × PM65-220/12; MES3300-24 + 2 × PM165-220/12</td><td>ШСО1, PDF с. 2; шкаф связи, PDF с. 2</td></tr>
+      <tr><td>Сетевой периметр</td><td>ELTEX ESR-15R; ESR-15R FSTEC в шкафу связи</td><td>ШСО1 и шкаф связи, PDF с. 2</td></tr>
+      <tr><td>Сервер последовательных портов</td><td>ООО «Симанитрон», SEDS2-4-D-2TX-4RS-24-24</td><td>ШСО1, PDF с. 3</td></tr>
+      <tr><td>Сервер ТМ / СКСУ</td><td>iROBO-1000-20i4FAR; поставщик в спецификации — НПФ «Механотроника РА»</td><td>ШСО1, PDF с. 2, позиция A1</td></tr>
+      <tr><td>Синхронизация и диагностика</td><td>ЭНКС-2-220 — ИЦ «Энергосервис»; УСО-МТР-4-0-48-0 — НПФ «Механотроника РА»</td><td>ШСО1, PDF с. 2</td></tr>
+      <tr><td>KVM</td><td>ГАРД KVM-LCD-1708-HD — ООО «КВМ технологии»</td><td>ШСО1, PDF с. 2</td></tr>
+      <tr><td>Питание</td><td>ГК «Штиль»: SR1101L, BMR-36-18, EBM-01-RС</td><td>Шкаф связи, PDF с. 2</td></tr>
+      <tr><td>ПО</td><td>ПК «ЭГИДА», Astra Linux SE, Кибер Бэкап, Kaspersky; Р7-Офис в Excel-примерах</td><td>ШСО1, PDF с. 2; листы ПО в примерах</td></tr>
+    </tbody></table></div>
+    <div class="callout"><b>База требует сверки редакций.</b> В примере Облако встречается ESR-31, а в спецификации Полипласт — ESR-15R. В артикулах ПО и формулах НДС тоже встречаются разные варианты. Для нового объекта нужно установить применимый источник, а цену и налоговые основания подтвердить на дату расчёта.</div>
+    <details><summary>Как агент использует базу на новом проекте</summary><p>Сначала извлекает требования и связи нового проекта. Затем ищет подходящие типовые модели, проверяет точное исполнение по документации изготовителя и указывает источник проверки. Если модель или цена не подтверждены, оставляет «?» с конкретным вопросом. Привычное оборудование не заменяет проверку технического соответствия.</p></details>
+  </section>
+  <footer class="footer"><span>Интерактивная схема будущей системы. Реальные агенты и генерация Excel ещё не подключены.</span><button class="print-btn" id="print-page">Печать всех разделов</button></footer>
+</main>
+</div>
+<script>
+'use strict';
+const roleContent = {
+  junior: {
+    title:'Младший: от схемы к составу',
+    tasks:['Регистрирует документы и редакции, читает весь относящийся к АСУ ТП материал.','Визуально разбирает схему: узлы, связи, основной и резервный каналы, границы поставки.','Подбирает точные модели и ПО, считает количества и стоимость, заполняет обоснования.'],
+    output:'Передаёт старшему',
+    result:['Excel с оборудованием и ПО, производителями, моделями и комментариями.','Карту покрытия схемы, источники требований и цен, допущения и открытые вопросы.','После возврата — новую версию и ответ на каждое замечание. Самопроверка обязательна.']
+  },
+  senior: {
+    title:'Старший: независимая проверка',
+    tasks:['Сам сверяет таблицу со схемой и запиской, включая возможные пропуски.','Проверяет модели, характеристики, количества, интерфейсы, лицензии, цены и формулы.','Заполняет «ок», «?» или «Ошибка» и конкретное пояснение. Поля расчёта не исправляет.'],
+    output:'Принимает решение',
+    result:['Ошибки → младшему с ID строки, основанием и ожидаемым исправлением.','Вопросы → на уточнение. Неподтверждённая позиция не получает «ок».','Все позиции согласованы → проверенная версия Excel человеку.']
+  },
+  human: {
+    title:'Человек: постановка и приёмка',
+    tasks:['Передаёт том проекта и задаёт границы расчёта, дату цен, валюту и формат результата.','Уточняет отсутствующие исходные данные и решает противоречия, требующие решения заказчика.','Принимает расчёт после согласования старшим.'],
+    output:'Получает два разных типа сообщений',
+    result:['Итог: согласованный Excel и краткие выводы, все строки имеют «ок».','Запрос: конкретный вопрос со ссылками и вариантами решения. Выпуск приостановлен.','Ответ на вопрос возвращается младшему, затем результат снова проверяет старший.']
+  }
+};
+function showRole(role){
+  const r=roleContent[role];
+  document.getElementById('role-details').innerHTML='<div><h3>'+r.title+'</h3><ul>'+r.tasks.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div><h3>'+r.output+'</h3><ul>'+r.result.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>';
+  document.querySelectorAll('[data-role]').forEach(b=>{const active=b.dataset.role===role;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
+}
+document.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>showRole(b.dataset.role)));
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.panel);
+  document.querySelectorAll('[data-panel]').forEach(n=>{const active=n===b;n.classList.toggle('active',active);n.setAttribute('aria-pressed',String(active));});
+}));
+const common=[
+  ['Задание у младшего','Младший получает том проекта, структурную схему, пояснительную записку и границы расчёта. Регистрирует версии документов.','Работает младший','neutral','junior','Вход: проектная документация + задание'],
+  ['Расчёт и самопроверка','Младший сопоставляет узлы и связи схемы со строками Excel, подбирает оборудование и ПО, проверяет интерфейсы, количества и суммы.','Excel v1 → старшему','neutral','junior','Передача: расчёт + источники + карта покрытия схемы']
+];
+const demos={
+  error:[...common,
+    ['Обнаружена ошибка','Учебный пример: выбранный коммутатор не обеспечивает требуемые оптические подключения. Старший фиксирует расхождение с листом схемы и требуемую ёмкость портов.','Ошибка · вернуть младшему','error','senior','Замечание Q-01 привязано к строке и версии v1'],
+    ['Младший исправляет','Младший подбирает подходящее исполнение, проверяет SFP, питание и цену. Обновляет зависимые строки и отвечает на замечание Q-01.','Excel v2 → старшему','neutral','junior','Старший не подменяет работу исполнителя'],
+    ['Повторная проверка','Старший сверяет исправление с требованиями, проверяет связанные позиции и общую полноту. В этом сценарии замечания закрыты, остальные данные подтверждены.','Все позиции: ок','ok','senior','Согласование относится только к версии v2'],
+    ['Согласованный результат у человека','Старший передаёт Excel v2 с итогами по оборудованию и ПО и закрытым реестром замечаний.','Передано человеку','ok','human','Демонстрационный сценарий завершён']
+  ],
+  question:[...common,
+    ['Есть неподтверждённая позиция','Учебный пример: для комплекта лицензий не установлена метрика резервного узла и нет действующего коммерческого предложения. Старший пишет «?» и точный вопрос.','? · нужны подтверждения','question','senior','Выпуск блокируется до разрешения вопроса'],
+    ['Младший уточняет данные','Младший проверяет доступные документы и источники. Если ответа нет, оформляет запрос человеку: что неизвестно, где искали и какое решение требуется.','Ожидает ответа человека','question','human','Это запрос на уточнение. Расчёт не согласован'],
+    ['После ответа — новая версия','Только после получения ответа младший обновляет расчёт и источники. Следующий шаг — повторная проверка старшим. Ожидание не закрывается автоматически.','Далее: младший → старший','neutral','junior','Сценарий показывает маршрут; реальный ответ здесь не вводится']
+  ],
+  approved:[...common,
+    ['Старший проверяет весь расчёт','В этом учебном сценарии требования, состав схемы, модели, количество, совместимость, лицензии, цены и суммы подтверждены. Старший ставит «ок» каждой позиции.','Все позиции: ок','ok','senior','Открытых ошибок и вопросов нет'],
+    ['Проверенный расчёт у человека','Старший передаёт согласованную версию Excel, итоги и краткий отчёт о проверке.','Передано человеку','ok','human','Демонстрационный сценарий завершён']
+  ]
+};
+let stepIndex=0;
+function renderDemo(){
+  const list=demos[document.getElementById('scenario').value];const s=list[stepIndex];
+  document.getElementById('step-count').textContent='ЭТАП '+String(stepIndex+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+  document.getElementById('step-title').textContent=s[0];document.getElementById('step-text').textContent=s[1];
+  const badge=document.getElementById('step-status');badge.textContent=s[2];badge.className='badge '+s[3];
+  document.getElementById('step-meta').textContent=s[5];document.getElementById('steps').innerHTML=list.map((_,i)=>'<span class="step'+(i<=stepIndex?' done':'')+'"></span>').join('');
+  document.getElementById('next-step').disabled=stepIndex===list.length-1;showRole(s[4]);
+}
+document.getElementById('next-step').addEventListener('click',()=>{const list=demos[document.getElementById('scenario').value];if(stepIndex<list.length-1){stepIndex++;renderDemo();}});
+document.getElementById('reset-demo').addEventListener('click',()=>{stepIndex=0;renderDemo();});
+document.getElementById('scenario').addEventListener('change',()=>{stepIndex=0;renderDemo();});
+document.getElementById('print-page').addEventListener('click',()=>window.print());
+renderDemo();
+</script>
+</body>
+</html>

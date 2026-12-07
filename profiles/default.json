@@ -1,0 +1,10 @@
+{
+  "id": "default",
+  "display_name": "Основной профиль",
+  "workflow": "agents/workflow.md",
+  "junior": "agents/junior.md",
+  "senior": "agents/senior.md",
+  "work_root": "work/default",
+  "output_root": "outputs/default",
+  "corporate_policy": "results/asu-tp-department/engineering_policy.json"
+}

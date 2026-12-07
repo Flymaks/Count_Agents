@@ -1,0 +1,28 @@
+{
+  "date_moscow": "2026-12-07",
+  "package_version": "1.0.0",
+  "checks": {
+    "reference_assets_sha256": 20,
+    "standard_library_package_check": "passed",
+    "python_runtime": "3.12.14",
+    "node_runtime": "v24.22.1",
+    "artifact_tool_import": "passed",
+    "reproduction_from_original_inputs": "passed",
+    "accepted_workbook_values_formulas_cell_styles": "equal",
+    "price_plus_one_propagation": "passed",
+    "zero_quantity_propagation": "passed",
+    "independent_cabinet_unchanged": "passed",
+    "saved_workbook_formula_scan": "passed",
+    "worksheet_xml_order": "passed",
+    "calculation_settings": "autoNoTable; iterative 100; delta0.001",
+    "reference_PO_bytes": "unchanged",
+    "final_input_without_stale_formula_caches": "passed",
+    "final_reproduction_comparison": "equal values/formulas/styles on both sheets"
+  },
+  "limitations": [
+    "Проверено на текущем Windows-окружении. На другом компьютере требуется проверка доступных инструментов Codex и рантаймов.",
+    "setup.ps1 не запускался из-за политики выполнения PowerShell. Рекомендуемые проверки выполнены напрямую Python, политика системы не менялась.",
+    "Точные артикулы и текущая доступность оборудования не перепроверялись при упаковке: комплект не содержит нового расчёта или закупочного согласования.",
+    "Подагенты запускаются средствами среды Codex; отдельного автономного сервиса в комплекте нет."
+  ]
+}

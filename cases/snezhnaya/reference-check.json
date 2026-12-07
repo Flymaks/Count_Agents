@@ -1,0 +1,14 @@
+{
+  "sheets": [
+    "Оборудование",
+    "ПО"
+  ],
+  "removed_shpds_gross": 18616000,
+  "hardware": 21956500,
+  "software": 12762405.44,
+  "combined": 34718905.44,
+  "all_remaining_B_to_F_values_and_styles_preserved": true,
+  "original_PO_byte_identical": true,
+  "sections": 11,
+  "zip_integrity": "ok"
+}
